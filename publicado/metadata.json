@@ -1,0 +1,15 @@
+{
+ "fuente": "openfootball/football.json (CC0)",
+ "semilla": 2026,
+ "temporada": "2026-27",
+ "datos_hasta": "2026-09-20",
+ "jornadas_completas": 5,
+ "partidos_jugados": 50,
+ "partidos_pendientes": 330,
+ "simulaciones": 20000,
+ "localia": 1.1812,
+ "ascendido_ataque": 0.8027,
+ "ascendido_defensa": 1.1558,
+ "partidos_historicos": 3090,
+ "primera_temporada": "2018-19"
+}

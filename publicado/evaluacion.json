@@ -1,0 +1,147 @@
+{
+ "seleccion": [
+  {
+   "vida_media": 180,
+   "alpha": 0.0005,
+   "rps": 0.21418
+  },
+  {
+   "vida_media": 180,
+   "alpha": 0.002,
+   "rps": 0.21251
+  },
+  {
+   "vida_media": 180,
+   "alpha": 0.008,
+   "rps": 0.21026
+  },
+  {
+   "vida_media": 365,
+   "alpha": 0.0005,
+   "rps": 0.21341
+  },
+  {
+   "vida_media": 365,
+   "alpha": 0.002,
+   "rps": 0.21136
+  },
+  {
+   "vida_media": 365,
+   "alpha": 0.008,
+   "rps": 0.20958
+  },
+  {
+   "vida_media": 730,
+   "alpha": 0.0005,
+   "rps": 0.2131
+  },
+  {
+   "vida_media": 730,
+   "alpha": 0.002,
+   "rps": 0.21093
+  },
+  {
+   "vida_media": 730,
+   "alpha": 0.008,
+   "rps": 0.20955
+  }
+ ],
+ "elegido": {
+  "vida_media": 730,
+  "alpha": 0.008
+ },
+ "prueba": {
+  "temporadas": [
+   "2022-23",
+   "2023-24",
+   "2024-25",
+   "2025-26"
+  ],
+  "partidos": 1520,
+  "rps": 0.2034,
+  "rps_base": 0.2317,
+  "log_loss": 0.9863,
+  "log_loss_base": 1.0688,
+  "rps_menos_base": {
+   "diferencia": -0.0282,
+   "ic95": [
+    -0.0346,
+    -0.0222
+   ]
+  },
+  "acierto_del_favorito": 0.525,
+  "frecuencias": {
+   "local": 0.4447,
+   "empate": 0.2408,
+   "visita": 0.3145
+  }
+ },
+ "por_temporada": [
+  {
+   "temporada": "2022-23",
+   "partidos": 380,
+   "rps": 0.2114,
+   "rps_base": 0.2297
+  },
+  {
+   "temporada": "2023-24",
+   "partidos": 380,
+   "rps": 0.1893,
+   "rps_base": 0.2339
+  },
+  {
+   "temporada": "2024-25",
+   "partidos": 380,
+   "rps": 0.2017,
+   "rps_base": 0.235
+  },
+  {
+   "temporada": "2025-26",
+   "partidos": 380,
+   "rps": 0.2114,
+   "rps_base": 0.228
+  }
+ ],
+ "calibracion": [
+  {
+   "predicho": 0.1414,
+   "observado": 0.1211,
+   "casos": 570
+  },
+  {
+   "predicho": 0.2105,
+   "observado": 0.2211,
+   "casos": 570
+  },
+  {
+   "predicho": 0.2377,
+   "observado": 0.2649,
+   "casos": 570
+  },
+  {
+   "predicho": 0.2578,
+   "observado": 0.2439,
+   "casos": 570
+  },
+  {
+   "predicho": 0.3039,
+   "observado": 0.2877,
+   "casos": 570
+  },
+  {
+   "predicho": 0.3864,
+   "observado": 0.3947,
+   "casos": 570
+  },
+  {
+   "predicho": 0.4835,
+   "observado": 0.4702,
+   "casos": 570
+  },
+  {
+   "predicho": 0.6455,
+   "observado": 0.6632,
+   "casos": 570
+  }
+ ]
+}

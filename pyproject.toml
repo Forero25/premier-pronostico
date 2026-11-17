@@ -1,0 +1,13 @@
+[project]
+name = "premier-pronostico"
+version = "0.1.0"
+description = "Pronóstico de la Premier League con un modelo de Poisson, evaluado hacia adelante y actualizado cada semana"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "pandas>=2.2", "scikit-learn>=1.6", "scipy>=1.14"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

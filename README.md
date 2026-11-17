@@ -1,0 +1,40 @@
+# Pronóstico de la Premier League
+
+Un modelo de Poisson que estima el ataque y la defensa de cada equipo, se evalúa hacia adelante sobre cuatro temporadas y simula el resto de la temporada en curso. Se actualiza cada semana con los resultados nuevos.
+
+**Pregunta.** ¿Qué tan probable es que cada equipo sea campeón, entre al top 4 o descienda, y cuánto se le puede creer a ese número?
+
+## Modelo
+
+Los goles de cada equipo en un partido siguen una Poisson cuya media depende de su ataque, de la defensa del rival, de la localía y de si el equipo acaba de ascender. Los partidos recientes pesan más (decaimiento exponencial) y una penalización ridge encoge hacia el promedio a los equipos con pocos datos.
+
+## Evaluación, fijada de antemano
+
+- **Selección:** la vida media del decaimiento y la penalización se eligen solo con 2020-21 y 2021-22.
+- **Prueba:** 2022-23 a 2025-26, 1.520 partidos que no intervienen en ninguna elección.
+- **Hacia adelante:** en cada fecha de partidos el modelo se reajusta con lo jugado antes de ese día.
+- **Referencia:** las frecuencias históricas de local, empate y visita.
+- **Métrica:** ranked probability score (RPS), con intervalo del 95 % por remuestreo de jornadas.
+
+Los resultados están en `publicado/evaluacion.json` y el pronóstico en `publicado/pronostico.json`.
+
+## Correrlo
+
+Requiere Python 3.13 y [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync --frozen
+uv run pytest -q
+uv run python -m src.correr    # descarga, evalúa, simula y escribe publicado/ (minuto y medio)
+```
+
+La semilla es fija (`SEMILLA = 2026`): con los mismos datos, los resultados se repiten.
+
+## Limitaciones
+
+- Solo usa marcadores. No sabe de lesiones, fichajes, cambios de técnico ni calidad de las ocasiones.
+- Los equipos recién ascendidos sin historia en la liga se estiman con muy pocos partidos; su pronóstico es el más frágil.
+- La vida media y la penalización elegidas quedaron en el borde de la rejilla probada, así que el óptimo puede estar fuera de ella.
+- El pronóstico llega hasta donde llega la fuente. `publicado/metadata.json` dice hasta qué fecha hay resultados.
+
+Datos y licencia: ver [DATA.md](DATA.md).
