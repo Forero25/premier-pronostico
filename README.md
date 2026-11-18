@@ -35,6 +35,6 @@ La semilla es fija (`SEMILLA = 2026`): con los mismos datos, los resultados se r
 - Solo usa marcadores. No sabe de lesiones, fichajes, cambios de técnico ni calidad de las ocasiones.
 - Los equipos recién ascendidos sin historia en la liga se estiman con muy pocos partidos; su pronóstico es el más frágil.
 - La vida media y la penalización elegidas quedaron en el borde de la rejilla probada, así que el óptimo puede estar fuera de ella.
-- El pronóstico llega hasta donde llega la fuente. `publicado/metadata.json` dice hasta qué fecha hay resultados.
+- Depende de dos fuentes abiertas: openfootball (calendario y temporadas pasadas) y la matriz de resultados de Wikipedia (marcadores de la temporada en curso, porque openfootball dejó de actualizarla en septiembre de 2026). Donde las dos tienen el mismo partido deben coincidir, o el pipeline se detiene. `publicado/metadata.json` dice hasta qué fecha hay resultados y cuántos partidos se cruzaron.
 
 Datos y licencia: ver [DATA.md](DATA.md).
