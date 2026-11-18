@@ -92,7 +92,8 @@ def simular(df: pd.DataFrame, vida: float, alpha: float) -> tuple[pd.DataFrame, 
 
 def main() -> None:
     datos.descargar()
-    df = datos.cargar()
+    df, control = datos.cargar()
+    print(json.dumps(control, ensure_ascii=False))
     seleccion = []
     for vida, alpha in REJILLA:
         v = hacia_adelante(df, VALIDACION, vida, alpha)
@@ -117,7 +118,7 @@ def main() -> None:
                    "frecuencias": {k: round(float((t.resultado == i).mean()), 4) for i, k in enumerate(["local", "empate", "visita"])}},
         "por_temporada": por_temporada, "calibracion": calibracion(t)})
     escribir("pronostico.json", json.loads(tabla.round(4).to_json(orient="records", force_ascii=False)))
-    escribir("metadata.json", {"fuente": "openfootball/football.json (CC0)", "semilla": SEMILLA, **info,
+    escribir("metadata.json", {"fuente": "openfootball/football.json (CC0) y Wikipedia (CC BY-SA 4.0)", "semilla": SEMILLA, **info, **control,
                                "partidos_historicos": int(df.gl.notna().sum()), "primera_temporada": datos.TEMPORADAS[1]})
     print(json.dumps({"elegido": mejor, "seleccion": seleccion, "info": info}, ensure_ascii=False))
     print(json.dumps(json.loads((SALIDA / "evaluacion.json").read_text())["prueba"], ensure_ascii=False))
