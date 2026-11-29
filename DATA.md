@@ -9,7 +9,7 @@
 
 La temporada 2017-18 solo se usa para saber qué equipos ascendieron en 2018-19.
 
-Descarté football-data.co.uk como fuente: sus condiciones limitan el uso a particulares y excluyen productos que usen bots o IA, y este pipeline corre de forma automática.
+Descarté football-data.co.uk como fuente: su política de uso lo destina a particulares, para apuestas personales o investigación académica, y no a proyectos comerciales ni de entrenamiento de IA. Preferí fuentes con licencia abierta explícita.
 
 ## Temporada en curso: Wikipedia
 

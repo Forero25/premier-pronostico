@@ -24,7 +24,7 @@ Con el mismo protocolo hacia adelante y sobre los mismos 1.520 partidos (`src/co
 - **Dixon y Coles (1997):** corrige la Poisson en los marcadores bajos con un parámetro ρ estimado en validación.
 - **Poisson sin decaimiento:** el mismo modelo con todos los partidos pesando igual, para medir cuánto aporta el decaimiento.
 
-No se compara con las casas de apuestas: la única fuente de cuotas históricas a mano (football-data.co.uk) limita su uso a particulares y excluye productos automáticos.
+No se compara con las casas de apuestas: la fuente de cuotas históricas a mano (football-data.co.uk) no tiene licencia abierta; su política la destina a particulares, para apuestas personales o investigación académica.
 
 **Trayectoria:** la probabilidad de campeón tras cada jornada de 2025-26, con el modelo reajustado solo con lo jugado hasta ese punto.
 
