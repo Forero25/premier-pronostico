@@ -16,6 +16,18 @@ Los goles de cada equipo en un partido siguen una Poisson cuya media depende de 
 - **Referencia:** las frecuencias históricas de local, empate y visita.
 - **Métrica:** ranked probability score (RPS), con intervalo del 95 % por remuestreo de jornadas.
 
+## Rivales
+
+Con el mismo protocolo hacia adelante y sobre los mismos 1.520 partidos (`src/comparaciones.py`):
+
+- **Elo:** un rating por equipo que se actualiza tras cada partido (K = 20, 60 puntos de localía, 1.400 para los que llegan después de 2017-18); una logística ordenada, ajustada en validación, convierte la diferencia en probabilidades.
+- **Dixon y Coles (1997):** corrige la Poisson en los marcadores bajos con un parámetro ρ estimado en validación.
+- **Poisson sin decaimiento:** el mismo modelo con todos los partidos pesando igual, para medir cuánto aporta el decaimiento.
+
+No se compara con las casas de apuestas: la única fuente de cuotas históricas a mano (football-data.co.uk) limita su uso a particulares y excluye productos automáticos.
+
+**Trayectoria:** la probabilidad de campeón tras cada jornada de 2025-26, con el modelo reajustado solo con lo jugado hasta ese punto.
+
 Los resultados están en `publicado/evaluacion.json` y el pronóstico en `publicado/pronostico.json`.
 
 ## Correrlo
