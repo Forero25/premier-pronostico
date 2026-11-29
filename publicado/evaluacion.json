@@ -143,5 +143,345 @@
    "observado": 0.6632,
    "casos": 570
   }
- ]
+ ],
+ "comparacion": {
+  "elo_parametros": {
+   "pendiente": 0.00565,
+   "corte_visita": -0.2486,
+   "corte_empate": 0.7686
+  },
+  "rho_dixon_coles": -0.0112,
+  "modelos": [
+   {
+    "modelo": "poisson",
+    "rps": 0.2034,
+    "log_loss": 0.9863,
+    "rps_menos_poisson": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "modelo": "elo",
+    "rps": 0.2033,
+    "log_loss": 0.9886,
+    "rps_menos_poisson": -9e-05,
+    "ic95": [
+     -0.00301,
+     0.00285
+    ]
+   },
+   {
+    "modelo": "dixon_coles",
+    "rps": 0.2034,
+    "log_loss": 0.9862,
+    "rps_menos_poisson": -1e-05,
+    "ic95": [
+     -4e-05,
+     2e-05
+    ]
+   },
+   {
+    "modelo": "poisson_sin_decaimiento",
+    "rps": 0.2062,
+    "log_loss": 0.9941,
+    "rps_menos_poisson": 0.00274,
+    "ic95": [
+     0.00158,
+     0.00385
+    ]
+   },
+   {
+    "modelo": "frecuencias_historicas",
+    "rps": 0.2317,
+    "log_loss": 1.0688,
+    "rps_menos_poisson": 0.02823,
+    "ic95": [
+     0.02223,
+     0.03463
+    ]
+   }
+  ]
+ },
+ "evolucion": {
+  "temporada": "2025-26",
+  "simulaciones": 4000,
+  "campeon": "Arsenal FC",
+  "puntos_campeon": 85,
+  "equipos": [
+   "Arsenal FC",
+   "Manchester City FC",
+   "Liverpool FC",
+   "Aston Villa FC"
+  ],
+  "serie": [
+   {
+    "jornada": 0,
+    "Arsenal FC": 0.142,
+    "Manchester City FC": 0.5475,
+    "Liverpool FC": 0.2775,
+    "Aston Villa FC": 0.0027
+   },
+   {
+    "jornada": 1,
+    "Arsenal FC": 0.155,
+    "Manchester City FC": 0.562,
+    "Liverpool FC": 0.2645,
+    "Aston Villa FC": 0.0008
+   },
+   {
+    "jornada": 2,
+    "Arsenal FC": 0.1963,
+    "Manchester City FC": 0.4113,
+    "Liverpool FC": 0.3585,
+    "Aston Villa FC": 0.0018
+   },
+   {
+    "jornada": 3,
+    "Arsenal FC": 0.1688,
+    "Manchester City FC": 0.2995,
+    "Liverpool FC": 0.5042,
+    "Aston Villa FC": 0.0005
+   },
+   {
+    "jornada": 4,
+    "Arsenal FC": 0.1787,
+    "Manchester City FC": 0.32,
+    "Liverpool FC": 0.473,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 5,
+    "Arsenal FC": 0.1747,
+    "Manchester City FC": 0.2855,
+    "Liverpool FC": 0.5218,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 6,
+    "Arsenal FC": 0.2512,
+    "Manchester City FC": 0.3513,
+    "Liverpool FC": 0.3862,
+    "Aston Villa FC": 0.0003
+   },
+   {
+    "jornada": 7,
+    "Arsenal FC": 0.2898,
+    "Manchester City FC": 0.413,
+    "Liverpool FC": 0.2815,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 8,
+    "Arsenal FC": 0.327,
+    "Manchester City FC": 0.4763,
+    "Liverpool FC": 0.178,
+    "Aston Villa FC": 0.001
+   },
+   {
+    "jornada": 9,
+    "Arsenal FC": 0.4823,
+    "Manchester City FC": 0.373,
+    "Liverpool FC": 0.1235,
+    "Aston Villa FC": 0.0022
+   },
+   {
+    "jornada": 10,
+    "Arsenal FC": 0.4657,
+    "Manchester City FC": 0.3872,
+    "Liverpool FC": 0.1335,
+    "Aston Villa FC": 0.0008
+   },
+   {
+    "jornada": 11,
+    "Arsenal FC": 0.3807,
+    "Manchester City FC": 0.5045,
+    "Liverpool FC": 0.096,
+    "Aston Villa FC": 0.002
+   },
+   {
+    "jornada": 12,
+    "Arsenal FC": 0.5467,
+    "Manchester City FC": 0.3775,
+    "Liverpool FC": 0.0522,
+    "Aston Villa FC": 0.002
+   },
+   {
+    "jornada": 13,
+    "Arsenal FC": 0.5025,
+    "Manchester City FC": 0.4042,
+    "Liverpool FC": 0.0698,
+    "Aston Villa FC": 0.0053
+   },
+   {
+    "jornada": 14,
+    "Arsenal FC": 0.54,
+    "Manchester City FC": 0.4125,
+    "Liverpool FC": 0.0318,
+    "Aston Villa FC": 0.0085
+   },
+   {
+    "jornada": 15,
+    "Arsenal FC": 0.424,
+    "Manchester City FC": 0.5298,
+    "Liverpool FC": 0.0255,
+    "Aston Villa FC": 0.0132
+   },
+   {
+    "jornada": 16,
+    "Arsenal FC": 0.3762,
+    "Manchester City FC": 0.5835,
+    "Liverpool FC": 0.0253,
+    "Aston Villa FC": 0.012
+   },
+   {
+    "jornada": 17,
+    "Arsenal FC": 0.3922,
+    "Manchester City FC": 0.5673,
+    "Liverpool FC": 0.0257,
+    "Aston Villa FC": 0.012
+   },
+   {
+    "jornada": 18,
+    "Arsenal FC": 0.3987,
+    "Manchester City FC": 0.5623,
+    "Liverpool FC": 0.0205,
+    "Aston Villa FC": 0.018
+   },
+   {
+    "jornada": 19,
+    "Arsenal FC": 0.5128,
+    "Manchester City FC": 0.4657,
+    "Liverpool FC": 0.01,
+    "Aston Villa FC": 0.0115
+   },
+   {
+    "jornada": 20,
+    "Arsenal FC": 0.6268,
+    "Manchester City FC": 0.3533,
+    "Liverpool FC": 0.0043,
+    "Aston Villa FC": 0.0158
+   },
+   {
+    "jornada": 21,
+    "Arsenal FC": 0.6655,
+    "Manchester City FC": 0.3115,
+    "Liverpool FC": 0.0057,
+    "Aston Villa FC": 0.0168
+   },
+   {
+    "jornada": 22,
+    "Arsenal FC": 0.734,
+    "Manchester City FC": 0.2517,
+    "Liverpool FC": 0.003,
+    "Aston Villa FC": 0.0105
+   },
+   {
+    "jornada": 23,
+    "Arsenal FC": 0.589,
+    "Manchester City FC": 0.3795,
+    "Liverpool FC": 0.0027,
+    "Aston Villa FC": 0.0285
+   },
+   {
+    "jornada": 24,
+    "Arsenal FC": 0.7063,
+    "Manchester City FC": 0.2785,
+    "Liverpool FC": 0.0037,
+    "Aston Villa FC": 0.0105
+   },
+   {
+    "jornada": 25,
+    "Arsenal FC": 0.7113,
+    "Manchester City FC": 0.2838,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.004
+   },
+   {
+    "jornada": 26,
+    "Arsenal FC": 0.6075,
+    "Manchester City FC": 0.3832,
+    "Liverpool FC": 0.001,
+    "Aston Villa FC": 0.0073
+   },
+   {
+    "jornada": 27,
+    "Arsenal FC": 0.6488,
+    "Manchester City FC": 0.3488,
+    "Liverpool FC": 0.0008,
+    "Aston Villa FC": 0.0018
+   },
+   {
+    "jornada": 28,
+    "Arsenal FC": 0.6833,
+    "Manchester City FC": 0.3167,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 29,
+    "Arsenal FC": 0.8373,
+    "Manchester City FC": 0.1628,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 30,
+    "Arsenal FC": 0.924,
+    "Manchester City FC": 0.0757,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 31,
+    "Arsenal FC": 0.8678,
+    "Manchester City FC": 0.1323,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 32,
+    "Arsenal FC": 0.6378,
+    "Manchester City FC": 0.3623,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 33,
+    "Arsenal FC": 0.4365,
+    "Manchester City FC": 0.5635,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 34,
+    "Arsenal FC": 0.479,
+    "Manchester City FC": 0.521,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 35,
+    "Arsenal FC": 0.7255,
+    "Manchester City FC": 0.2745,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 36,
+    "Arsenal FC": 0.741,
+    "Manchester City FC": 0.259,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   },
+   {
+    "jornada": 37,
+    "Arsenal FC": 1.0,
+    "Manchester City FC": 0.0,
+    "Liverpool FC": 0.0,
+    "Aston Villa FC": 0.0
+   }
+  ]
+ }
 }
