@@ -1,0 +1,220 @@
+{
+ "fuente": "football-data.co.uk, cuotas de cierre (uso autorizado por Joseph Buchdahl el 30-nov-2026; solo se publican agregados)",
+ "partidos": 1520,
+ "temporadas": [
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "margen_medio": 0.0443,
+ "modelo": {
+  "rps": 0.2034,
+  "log_loss": 0.9863
+ },
+ "mercado": {
+  "rps": 0.1947,
+  "log_loss": 0.9603
+ },
+ "modelo_menos_mercado": {
+  "rps": 0.00871,
+  "ic95": [
+   0.0058,
+   0.01158
+  ],
+  "partidos_modelo_mejor": 0.4066
+ },
+ "combinacion": {
+  "peso_modelo": 0.0,
+  "validacion": [
+   {
+    "peso": 0.0,
+    "rps": 0.19994
+   },
+   {
+    "peso": 0.05,
+    "rps": 0.2
+   },
+   {
+    "peso": 0.1,
+    "rps": 0.2001
+   },
+   {
+    "peso": 0.15,
+    "rps": 0.20025
+   },
+   {
+    "peso": 0.2,
+    "rps": 0.20044
+   },
+   {
+    "peso": 0.25,
+    "rps": 0.20067
+   },
+   {
+    "peso": 0.3,
+    "rps": 0.20095
+   },
+   {
+    "peso": 0.35,
+    "rps": 0.20128
+   },
+   {
+    "peso": 0.4,
+    "rps": 0.20164
+   },
+   {
+    "peso": 0.45,
+    "rps": 0.20206
+   },
+   {
+    "peso": 0.5,
+    "rps": 0.20252
+   },
+   {
+    "peso": 0.55,
+    "rps": 0.20302
+   },
+   {
+    "peso": 0.6,
+    "rps": 0.20357
+   },
+   {
+    "peso": 0.65,
+    "rps": 0.20416
+   },
+   {
+    "peso": 0.7,
+    "rps": 0.2048
+   },
+   {
+    "peso": 0.75,
+    "rps": 0.20548
+   },
+   {
+    "peso": 0.8,
+    "rps": 0.2062
+   },
+   {
+    "peso": 0.85,
+    "rps": 0.20697
+   },
+   {
+    "peso": 0.9,
+    "rps": 0.20779
+   },
+   {
+    "peso": 0.95,
+    "rps": 0.20865
+   },
+   {
+    "peso": 1.0,
+    "rps": 0.20955
+   }
+  ],
+  "rps": 0.1947,
+  "menos_mercado": 0.0,
+  "ic95": [
+   0.0,
+   0.0
+  ]
+ },
+ "por_temporada": [
+  {
+   "temporada": "2022-23",
+   "modelo": 0.2114,
+   "mercado": 0.1975,
+   "ic95": [
+    0.00828,
+    0.01999
+   ]
+  },
+  {
+   "temporada": "2023-24",
+   "modelo": 0.1893,
+   "mercado": 0.1808,
+   "ic95": [
+    0.00244,
+    0.01429
+   ]
+  },
+  {
+   "temporada": "2024-25",
+   "modelo": 0.2017,
+   "mercado": 0.1961,
+   "ic95": [
+    -0.00057,
+    0.01166
+   ]
+  },
+  {
+   "temporada": "2025-26",
+   "modelo": 0.2114,
+   "mercado": 0.2045,
+   "ic95": [
+    0.00264,
+    0.01132
+   ]
+  }
+ ],
+ "calibracion_mercado": [
+  {
+   "predicho": 0.1195,
+   "observado": 0.1158,
+   "casos": 570
+  },
+  {
+   "predicho": 0.1943,
+   "observado": 0.1754,
+   "casos": 570
+  },
+  {
+   "predicho": 0.237,
+   "observado": 0.2421,
+   "casos": 570
+  },
+  {
+   "predicho": 0.266,
+   "observado": 0.2649,
+   "casos": 570
+  },
+  {
+   "predicho": 0.2964,
+   "observado": 0.2982,
+   "casos": 570
+  },
+  {
+   "predicho": 0.3774,
+   "observado": 0.3842,
+   "casos": 570
+  },
+  {
+   "predicho": 0.4973,
+   "observado": 0.5035,
+   "casos": 570
+  },
+  {
+   "predicho": 0.6788,
+   "observado": 0.6825,
+   "casos": 570
+  }
+ ],
+ "acierto_favorito": {
+  "modelo": 0.525,
+  "mercado": 0.5513
+ },
+ "robustez": {
+  "shin": 0.1947,
+  "pinnacle": {
+   "partidos": 1350,
+   "rps": 0.1926,
+   "modelo_mismos_partidos": 0.2011
+  }
+ },
+ "discrepancias": {
+  "umbral": 0.1,
+  "partidos": 303,
+  "rps_modelo": 0.2107,
+  "rps_mercado": 0.1806
+ }
+}
