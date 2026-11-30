@@ -9,7 +9,21 @@
 
 La temporada 2017-18 solo se usa para saber qué equipos ascendieron en 2018-19.
 
-Descarté football-data.co.uk como fuente: su política de uso lo destina a particulares, para apuestas personales o investigación académica, y no a proyectos comerciales ni de entrenamiento de IA. Preferí fuentes con licencia abierta explícita.
+Los resultados no salen de football-data.co.uk, porque prefiero fuentes con licencia abierta explícita.
+
+## Cuotas de cierre: football-data.co.uk
+
+| | |
+| --- | --- |
+| Fuente | football-data.co.uk (Joseph Buchdahl) |
+| Contenido | Cuotas de cierre de la Premier League (promedio de casas, `AvgC*`, y Pinnacle, `PSC*`), 2020-21 a 2025-26 |
+| Uso | Autorizado por Joseph Buchdahl por correo el 30 de noviembre de 2026, para usar las cuotas de cierre como referencia del modelo publicando solo métricas agregadas |
+
+Su política general limita el uso a particulares, apuestas personales o investigación académica, con descargas manuales o automáticas ligeras, y lo excluye de proyectos comerciales y de entrenamiento de IA. Por eso:
+
+- Solo se descargan las seis temporadas cerradas que se necesitan, una vez; quedan en `data/cuotas/`, que no se versiona, y el flujo las guarda en caché.
+- No se redistribuyen los archivos ni las cuotas de ningún partido. Se publican solo agregados (`publicado/mercado.json`): RPS, log loss, intervalos y calibración del modelo y del mercado.
+- Cada partido se cruza con openfootball por equipos, y los marcadores de las dos fuentes deben coincidir en todos.
 
 ## Temporada en curso: Wikipedia
 

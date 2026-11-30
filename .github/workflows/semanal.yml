@@ -20,6 +20,8 @@ jobs:
           path: data/cuotas
           key: cuotas-football-data-v1
       - name: Evaluar y simular con los resultados disponibles
+        timeout-minutes: 30
+        env: { PYTHONUNBUFFERED: "1" }
         run: uv run python -m src.correr
       - name: Publicar si algo cambió
         run: |

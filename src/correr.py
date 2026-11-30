@@ -162,6 +162,7 @@ def simular(df: pd.DataFrame, vida: float, alpha: float) -> tuple[pd.DataFrame, 
 
 
 def main() -> None:
+    print("Descargando resultados…")
     datos.descargar()
     df, control = datos.cargar()
     print(json.dumps(control, ensure_ascii=False))
@@ -172,6 +173,7 @@ def main() -> None:
     mejor = min(seleccion, key=lambda s: s["rps"])
     vida, alpha = mejor["vida_media"], mejor["alpha"]
 
+    print("Hiperparámetros elegidos:", vida, alpha)
     t = hacia_adelante(df, PRUEBA, vida, alpha)
     v = hacia_adelante(df, VALIDACION, vida, alpha)
     comparacion = rivales(df, v, t, vida, alpha)
@@ -191,6 +193,7 @@ def main() -> None:
                    "acierto_del_favorito": round(float((favorito == t.resultado).mean()), 4),
                    "frecuencias": {k: round(float((t.resultado == i).mean()), 4) for i, k in enumerate(["local", "empate", "visita"])}},
         "por_temporada": por_temporada, "calibracion": calibracion(t), "comparacion": comparacion, "evolucion": trayectoria})
+    print("Comparando con el mercado…")
     try:
         escribir("mercado.json", mercado.evaluar(v, t, VALIDACION, PRUEBA))
     except Exception as e:  # noqa: BLE001 - si football-data no responde, se conserva la última comparación publicada
