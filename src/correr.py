@@ -6,6 +6,7 @@ Diseño fijado de antemano:
 - En cada fecha de partidos el modelo se reajusta con lo jugado antes de ese día.
 - Referencia: las frecuencias históricas de local, empate y visita hasta ese día.
 - Rivales (src/comparaciones.py): Elo, Dixon y Coles y la misma Poisson sin decaimiento, con el mismo protocolo.
+- Mercado (src/mercado.py): cuotas de cierre de football-data.co.uk, solo métricas agregadas.
 - Trayectoria: la probabilidad de campeón tras cada jornada de la última temporada de prueba, sin mirar el futuro.
 """
 import itertools
@@ -17,6 +18,7 @@ import pandas as pd
 
 from src import datos
 from src import comparaciones as cmp
+from src import mercado
 from src.modelo import Modelo, log_loss, resultado, rps
 
 SEMILLA = 2026
@@ -189,6 +191,10 @@ def main() -> None:
                    "acierto_del_favorito": round(float((favorito == t.resultado).mean()), 4),
                    "frecuencias": {k: round(float((t.resultado == i).mean()), 4) for i, k in enumerate(["local", "empate", "visita"])}},
         "por_temporada": por_temporada, "calibracion": calibracion(t), "comparacion": comparacion, "evolucion": trayectoria})
+    try:
+        escribir("mercado.json", mercado.evaluar(v, t, VALIDACION, PRUEBA))
+    except Exception as e:  # noqa: BLE001 - si football-data no responde, se conserva la última comparación publicada
+        print("No se actualizó la comparación con el mercado:", e)
     escribir("pronostico.json", json.loads(tabla.round(4).to_json(orient="records", force_ascii=False)))
     escribir("metadata.json", {"fuente": "openfootball/football.json (CC0) y Wikipedia (CC BY-SA 4.0)", "semilla": SEMILLA, **info, **control,
                                "partidos_historicos": int(df.gl.notna().sum()), "primera_temporada": datos.TEMPORADAS[1]})
