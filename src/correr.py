@@ -167,9 +167,12 @@ def main() -> None:
     df, control = datos.cargar()
     print(json.dumps(control, ensure_ascii=False))
     seleccion = []
+    import time
+    t0 = time.time()
     for vida, alpha in REJILLA:
         v = hacia_adelante(df, VALIDACION, vida, alpha)
         seleccion.append({"vida_media": vida, "alpha": alpha, "rps": round(float(v.rps.mean()), 5)})
+        print(f"  rejilla {vida}, {alpha}: {time.time() - t0:.0f} s")
     mejor = min(seleccion, key=lambda s: s["rps"])
     vida, alpha = mejor["vida_media"], mejor["alpha"]
 
