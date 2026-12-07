@@ -38,3 +38,32 @@ def test_calibracion_de_un_pronostico_perfectamente_calibrado():
     assert [x["predicho"] for x in c] == sorted(x["predicho"] for x in c)
     for x in c:
         assert x["observado"] == pytest.approx(x["predicho"], abs=0.02)
+
+
+def _liga_con_jornadas(n_fechas=60, semilla=2):
+    rng = np.random.default_rng(semilla)
+    eq = [f"E{i}" for i in range(6)]
+    filas = []
+    for k in range(n_fechas):
+        orden = rng.permutation(6)
+        for a, b in zip(orden[::2], orden[1::2]):
+            filas.append({"temporada": "2023-24" if k < 40 else "2024-25", "jornada": k % 40 + 1,
+                          "fecha": pd.Timestamp("2024-01-06") + pd.Timedelta(days=7 * k), "local": eq[a], "visita": eq[b],
+                          "gl": float(rng.poisson(2.2 if a == 0 else 1.3)), "gv": float(rng.poisson(1.0)),
+                          "local_ascendido": False, "visita_ascendido": False})
+    return pd.DataFrame(filas)
+
+
+def test_hacia_adelante_no_mira_el_futuro():
+    d = _liga_con_jornadas()
+    base = correr.hacia_adelante(d, ["2024-25"], vida=365, alpha=0.002)
+    assert len(base) == 20 * 3 and set(base.temporada) == {"2024-25"}
+    assert np.allclose(base[["p_local", "p_empate", "p_visita"]].sum(axis=1), 1)
+    # Cambiar los resultados de la última fecha no puede mover ningún pronóstico anterior ni el de esa misma fecha.
+    ultima = d.fecha.max()
+    alterada = d.copy()
+    alterada.loc[alterada.fecha == ultima, ["gl", "gv"]] = [9.0, 0.0]
+    otra = correr.hacia_adelante(alterada, ["2024-25"], vida=365, alpha=0.002)
+    cols = ["p_local", "p_empate", "p_visita", "ml", "mv"]
+    pd.testing.assert_frame_equal(base[cols], otra[cols])
+    assert (otra.loc[otra.fecha == ultima, "rps"] != base.loc[base.fecha == ultima, "rps"]).any()
