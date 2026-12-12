@@ -30,6 +30,26 @@ Con el mismo protocolo hacia adelante y sobre los mismos 1.520 partidos (`src/co
 
 Los resultados están en `publicado/evaluacion.json` y el pronóstico en `publicado/pronostico.json`.
 
+## Resultado
+
+Cifras de `publicado/evaluacion.json`. En los 1.520 partidos de prueba (2022-23 a 2025-26), pronosticados hacia adelante:
+
+- **Le gana a la referencia:** RPS de 0,2034 contra 0,2317 de las frecuencias históricas; diferencia −0,0282 (IC del 95 %: −0,0346 a −0,0222). Log loss de 0,9863 contra 1,0688. El favorito del modelo acierta el 52,5 % de los partidos.
+- **Empata con Elo y con Dixon y Coles:** Elo queda en 0,2033 (diferencia −0,00009, IC −0,0030 a 0,0029) y Dixon y Coles en 0,2034; ninguno se separa.
+- **El decaimiento sí aporta:** sin él, el RPS sube a 0,2062 (diferencia 0,0027, IC 0,0016 a 0,0039).
+- **Pierde contra el mercado** (ver «Rivales»).
+
+| Temporada | RPS del modelo | RPS de la referencia |
+|---|---|---|
+| 2022-23 | 0,2114 | 0,2297 |
+| 2023-24 | 0,1893 | 0,2339 |
+| 2024-25 | 0,2017 | 0,2350 |
+| 2025-26 | 0,2114 | 0,2280 |
+
+El pronóstico de la temporada en curso cambia cada semana y está en `publicado/pronostico.json`; `publicado/metadata.json` dice hasta qué fecha hay resultados.
+
+Artículo: [ES](https://nicolasforero.pages.dev/escritos/premier-pronostico/) · [EN](https://nicolasforero.pages.dev/en/writing/premier-league-forecast/).
+
 ## Correrlo
 
 Requiere Python 3.13 y [uv](https://docs.astral.sh/uv/).
