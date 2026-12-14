@@ -67,3 +67,17 @@ def test_hacia_adelante_no_mira_el_futuro():
     cols = ["p_local", "p_empate", "p_visita", "ml", "mv"]
     pd.testing.assert_frame_equal(base[cols], otra[cols])
     assert (otra.loc[otra.fecha == ultima, "rps"] != base.loc[base.fecha == ultima, "rps"]).any()
+
+
+def test_en_borde_distingue_el_interior_de_la_rejilla():
+    rejilla = [(v, a) for v in (1, 2, 3) for a in (10, 20, 30)]
+    assert not correr.en_borde(rejilla, 2, 20)
+    assert correr.en_borde(rejilla, 3, 20) and correr.en_borde(rejilla, 2, 10) and correr.en_borde(rejilla, 1, 30)
+
+
+def test_la_eleccion_publicada_esta_en_la_rejilla():
+    """La elección publicada sale de la rejilla vigente. Si alguna vez queda en el borde, `elegido.en_borde` lo dice
+    en lugar de detener el pronóstico semanal."""
+    import json, pathlib
+    elegido = json.loads(pathlib.Path("publicado/evaluacion.json").read_text())["elegido"]
+    assert (elegido["vida_media"], elegido["alpha"]) in correr.REJILLA

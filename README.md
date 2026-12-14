@@ -66,7 +66,7 @@ La semilla es fija (`SEMILLA = 2026`): con los mismos datos, los resultados se r
 
 - Solo usa marcadores. No sabe de lesiones, fichajes, cambios de técnico ni calidad de las ocasiones. Por eso pierde contra las cuotas de cierre y no sirve para apostar.
 - Los equipos recién ascendidos sin historia en la liga se estiman con muy pocos partidos; su pronóstico es el más frágil.
-- La vida media y la penalización elegidas quedaron en el borde de la rejilla probada, así que el óptimo puede estar fuera de ella.
+- La rejilla de hiperparámetros es gruesa: vida media de 180, 365, 730 y 1.460 días y penalización de 0,0005, 0,002, 0,008 y 0,032. Hasta diciembre de 2026 tenía solo las tres primeras de cada una y la elección (730 días, 0,008) quedaba en su borde; con la ampliación queda en el interior y no cambia (RPS de validación 0,20955; los vecinos nuevos dan 0,20965 y 0,21252). `publicado/evaluacion.json` dice en `elegido.en_borde` si vuelve a pasar.
 - Depende de dos fuentes abiertas: openfootball (calendario y temporadas pasadas) y la matriz de resultados de Wikipedia (marcadores de la temporada en curso, porque openfootball dejó de actualizarla en septiembre de 2026). Donde las dos tienen el mismo partido deben coincidir, o el pipeline se detiene. `publicado/metadata.json` dice hasta qué fecha hay resultados y cuántos partidos se cruzaron.
 
 Datos y licencia: ver [DATA.md](DATA.md).

@@ -24,7 +24,9 @@ from src.modelo import Modelo, log_loss, resultado, rps
 SEMILLA = 2026
 VALIDACION = ["2020-21", "2021-22"]
 PRUEBA = ["2022-23", "2023-24", "2024-25", "2025-26"]
-REJILLA = list(itertools.product([180, 365, 730], [0.0005, 0.002, 0.008]))  # vida media en días, ridge
+# Vida media en días y penalización ridge. Hasta diciembre de 2026 era 3 × 3 (180-730 y 0,0005-0,008) y la elección
+# quedaba en su borde; con una fila y una columna más, la elegida (730, 0,008) queda en el interior y no cambia.
+REJILLA = list(itertools.product([180, 365, 730, 1460], [0.0005, 0.002, 0.008, 0.032]))
 SIMULACIONES = 20_000
 SALIDA = pathlib.Path("publicado")
 
@@ -161,6 +163,12 @@ def simular(df: pd.DataFrame, vida: float, alpha: float) -> tuple[pd.DataFrame, 
     return tabla.sort_values("puntos_esperados", ascending=False), info
 
 
+def en_borde(rejilla: list[tuple[float, float]], vida: float, alpha: float) -> bool:
+    """¿El punto elegido está en el borde de la rejilla? Si lo está, el óptimo podría estar fuera de ella."""
+    vidas, alphas = sorted({v for v, _ in rejilla}), sorted({a for _, a in rejilla})
+    return vida in (vidas[0], vidas[-1]) or alpha in (alphas[0], alphas[-1])
+
+
 def main() -> None:
     print("Descargando resultados…")
     datos.descargar()
@@ -176,7 +184,8 @@ def main() -> None:
     mejor = min(seleccion, key=lambda s: s["rps"])
     vida, alpha = mejor["vida_media"], mejor["alpha"]
 
-    print("Hiperparámetros elegidos:", vida, alpha)
+    borde = en_borde(REJILLA, vida, alpha)
+    print("Hiperparámetros elegidos:", vida, alpha, "(en el borde de la rejilla)" if borde else "(interior de la rejilla)")
     t = hacia_adelante(df, PRUEBA, vida, alpha)
     v = hacia_adelante(df, VALIDACION, vida, alpha)
     comparacion = rivales(df, v, t, vida, alpha)
@@ -189,7 +198,7 @@ def main() -> None:
     SALIDA.mkdir(exist_ok=True)
     escribir = lambda n, d: (SALIDA / n).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     escribir("evaluacion.json", {
-        "seleccion": seleccion, "elegido": {"vida_media": vida, "alpha": alpha},
+        "seleccion": seleccion, "elegido": {"vida_media": vida, "alpha": alpha, "en_borde": borde},
         "prueba": {"temporadas": PRUEBA, "partidos": int(len(t)), "rps": media("rps"), "rps_base": media("rps_base"),
                    "log_loss": media("ll"), "log_loss_base": media("ll_base"),
                    "rps_menos_base": {"diferencia": round(float((t.rps - t.rps_base).mean()), 4), "ic95": [round(x, 4) for x in ic_por_jornada(t, "rps", "rps_base")]},
