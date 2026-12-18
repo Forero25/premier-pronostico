@@ -28,3 +28,5 @@ Su política general limita el uso a particulares, apuestas personales o investi
 ## Temporada en curso: Wikipedia
 
 openfootball dejó de subir marcadores de 2026-27 después del 20 de septiembre de 2026. Los marcadores de la temporada en curso se toman de la matriz de resultados del artículo «2026–27 Premier League» de la Wikipedia en inglés, por su API (`action=parse`), con un User-Agent que identifica el proyecto. Los marcadores son hechos; el texto de Wikipedia está bajo licencia CC BY-SA 4.0. Las fechas siguen saliendo del calendario de openfootball, porque la matriz no las trae. En los partidos que tienen las dos fuentes, los marcadores deben coincidir (`coinciden_con_openfootball` en `publicado/metadata.json`).
+
+La descarga revisa cada archivo antes de guardarlo: cada temporada de openfootball debe traer 380 partidos con fecha, jornada y equipos, y la página de Wikipedia, la matriz de 20 equipos (si la API responde con un error, la corrida se detiene con su mensaje). Los cortes de red y los errores 5xx o 429 se reintentan; un 404 no.

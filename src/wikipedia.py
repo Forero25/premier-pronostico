@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import json
 import re
+import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -27,12 +30,32 @@ def pagina(temporada: str) -> str:
     return f"{a}–{b} Premier League"
 
 
-def descargar_html(temporada: str) -> str:
+def pedir(url: str, intentos: int = 4, espera: float = 10) -> bytes:
+    """Bytes de la URL con el User-Agent del proyecto; reintenta cortes de red, errores 5xx y 429, pero no un 404."""
+    for i in range(intentos):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=120) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if (e.code < 500 and e.code != 429) or i == intentos - 1:
+                raise
+            print(f"reintento {i + 1} ({e.code}): {url}", file=sys.stderr)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if i == intentos - 1:
+                raise
+            print(f"reintento {i + 1} ({e}): {url}", file=sys.stderr)
+        time.sleep(espera * (i + 1))
+    raise AssertionError("inalcanzable")
+
+
+def descargar_html(temporada: str, pedir=pedir) -> str:
     q = urllib.parse.urlencode({"action": "parse", "page": pagina(temporada), "prop": "text", "format": "json",
                                 "formatversion": 2, "redirects": 1})
-    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())["parse"]["text"]
+    respuesta = json.loads(pedir(f"{API}?{q}"))
+    # La API responde 200 con {"error": ...} si la página no existe o la consulta es inválida.
+    if "error" in respuesta:
+        raise ValueError(f"Wikipedia ({pagina(temporada)}): {respuesta['error'].get('info', respuesta['error'])}")
+    return respuesta["parse"]["text"]
 
 
 class _Tablas(HTMLParser):

@@ -6,7 +6,6 @@
 """
 import json
 import pathlib
-import urllib.request
 
 import pandas as pd
 
@@ -21,12 +20,43 @@ ACTUAL = TEMPORADAS[-1]
 WIKI = RAW / f"wikipedia_{ACTUAL}.html"
 
 
-def descargar() -> None:
+def validar_temporada(temporada: str, contenido: bytes) -> int:
+    """Partidos del JSON de openfootball si tiene la forma que lee cargar_sin_wikipedia(); si no, ValueError."""
+    try:
+        partidos = json.loads(contenido)["matches"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise ValueError(f"openfootball {temporada}: no es el JSON esperado ({e!r})") from e
+    # Una temporada completa tiene 380 partidos; menos indica un archivo cortado o a medio subir.
+    if not isinstance(partidos, list) or len(partidos) != 380:
+        raise ValueError(f"openfootball {temporada}: se esperaban 380 partidos")
+    for p in partidos:
+        faltan = [c for c in ("date", "round", "team1", "team2") if c not in p]
+        if faltan:
+            raise ValueError(f"openfootball {temporada}: un partido no trae {faltan}")
+    return len(partidos)
+
+
+def _guardar(destino: pathlib.Path, contenido: bytes) -> None:
+    """Escribe en un temporal y renombra: si algo falla, no queda un archivo a medias en data/raw."""
+    tmp = destino.with_name(destino.name + ".tmp")
+    tmp.write_bytes(contenido)
+    tmp.replace(destino)
+
+
+def descargar(pedir=wikipedia.pedir, html_wikipedia=wikipedia.descargar_html) -> None:
+    """Baja el calendario de cada temporada y la matriz de Wikipedia; revisa cada archivo antes de guardarlo.
+
+    Antes se guardaba lo que llegara y un corte de red tumbaba la corrida semanal sin reintentar; un JSON cortado o
+    una página de Wikipedia sin la matriz solo fallaban después, en cargar(), con un error menos claro.
+    """
     RAW.mkdir(parents=True, exist_ok=True)
     for t in TEMPORADAS:
-        with urllib.request.urlopen(f"{BASE}/{t}/en.1.json", timeout=120) as r:
-            (RAW / f"{t}.json").write_bytes(r.read())
-    WIKI.write_text(wikipedia.descargar_html(ACTUAL), encoding="utf-8")
+        contenido = pedir(f"{BASE}/{t}/en.1.json")
+        validar_temporada(t, contenido)
+        _guardar(RAW / f"{t}.json", contenido)
+    html = html_wikipedia(ACTUAL)
+    wikipedia.matriz_resultados(html)  # falla aquí, con su mensaje, si la página no trae la matriz de 20 equipos
+    _guardar(WIKI, html.encode("utf-8"))
 
 
 def completar_con_wikipedia(df: pd.DataFrame, html: str) -> tuple[pd.DataFrame, dict]:
