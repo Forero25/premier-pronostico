@@ -16,15 +16,14 @@ import io
 import json
 import pathlib
 import time
-import urllib.request
 
 import numpy as np
 import pandas as pd
 
+from src import wikipedia
 from src.modelo import log_loss, rps
 
 CUOTAS = pathlib.Path("data/cuotas")
-UA = {"User-Agent": "premier-pronostico portfolio project (github.com/Forero25/premier-pronostico)"}
 COLUMNAS = {"promedio": ["AvgCH", "AvgCD", "AvgCA"], "pinnacle": ["PSCH", "PSCD", "PSCA"]}
 
 
@@ -33,15 +32,39 @@ def codigo(temporada: str) -> str:
     return temporada[2:4] + temporada[5:7]
 
 
-def descargar(temporadas: list[str]) -> None:
+PARTIDOS_TEMPORADA = 380  # 20 equipos, todos contra todos de local y de visita
+NECESARIAS = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", *COLUMNAS["promedio"]]
+
+
+def validar(contenido: bytes, temporada: str) -> None:
+    """Detiene la descarga si el archivo no es el CSV de una temporada cerrada con cuotas de cierre.
+
+    Una temporada ya descargada no se vuelve a pedir: sin esta revisión, una página de error o un archivo a medias
+    quedaba en la caché para siempre y solo fallaba después, al cruzar con los partidos."""
+    try:
+        d = pd.read_csv(io.StringIO(contenido.decode("latin-1")))
+    except (pd.errors.ParserError, pd.errors.EmptyDataError) as e:
+        raise SystemExit(f"football-data {temporada}: no es un CSV legible ({e})")
+    faltan = [c for c in NECESARIAS if c not in d.columns]
+    if faltan:
+        raise SystemExit(f"football-data {temporada}: faltan las columnas {faltan}")
+    n = int(d["HomeTeam"].notna().sum())
+    if n != PARTIDOS_TEMPORADA:
+        raise SystemExit(f"football-data {temporada}: {n} partidos, se esperaban {PARTIDOS_TEMPORADA} (¿temporada abierta?)")
+
+
+def descargar(temporadas: list[str], pedir=wikipedia.pedir) -> None:
+    """Baja cada temporada una sola vez, con reintentos (wikipedia.pedir), y la guarda solo si pasa validar()."""
     CUOTAS.mkdir(parents=True, exist_ok=True)
     for t in temporadas:
         destino = CUOTAS / f"E0_{codigo(t)}.csv"
         if destino.exists() and destino.stat().st_size > 0:
             continue  # temporada cerrada ya descargada: no se vuelve a pedir
-        req = urllib.request.Request(f"https://www.football-data.co.uk/mmz4281/{codigo(t)}/E0.csv", headers=UA)
-        with urllib.request.urlopen(req, timeout=60) as r:
-            destino.write_bytes(r.read())
+        contenido = pedir(f"https://www.football-data.co.uk/mmz4281/{codigo(t)}/E0.csv")
+        validar(contenido, t)
+        temporal = destino.with_suffix(".parcial")
+        temporal.write_bytes(contenido)
+        temporal.replace(destino)
         time.sleep(2)
 
 

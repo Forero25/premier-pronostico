@@ -114,3 +114,38 @@ def test_calibracion_cubre_todas_las_probabilidades():
     c = mercado.calibracion(p, r)
     assert sum(x["casos"] for x in c) == 1200 and len(c) == 8
     assert all(abs(x["predicho"] - x["observado"]) < 0.15 for x in c)  # probabilidades bien calibradas por construcción
+
+
+def _temporada_completa(n=380, columnas="Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,AvgCH,AvgCD,AvgCA"):
+    filas = "".join(f"E0,01/09/2022,Local {i},Visita {i},1,0,2.0,3.4,3.9\n" for i in range(n))
+    return (columnas + "\n" + filas + ",,,,,,,,\n").encode("latin-1")
+
+
+@pytest.fixture
+def sin_pausa(monkeypatch):
+    monkeypatch.setattr(mercado.time, "sleep", lambda s: None)
+
+
+def test_descargar_guarda_una_temporada_valida(cuotas, sin_pausa):
+    pedidas = []
+    mercado.descargar(["2022-23"], pedir=lambda url: pedidas.append(url) or _temporada_completa())
+    assert pedidas == ["https://www.football-data.co.uk/mmz4281/2223/E0.csv"]
+    assert (cuotas / "E0_2223.csv").read_bytes() == _temporada_completa()
+    assert not list(cuotas.glob("*.parcial"))
+
+
+def test_descargar_no_vuelve_a_pedir_una_temporada_guardada(cuotas, sin_pausa):
+    (cuotas / "E0_2223.csv").write_bytes(_temporada_completa())
+    mercado.descargar(["2022-23"], pedir=lambda url: pytest.fail("no debía pedir"))
+
+
+@pytest.mark.parametrize("contenido, motivo", [
+    (b"<html><body>Service Unavailable</body></html>", "columnas"),
+    (_temporada_completa(columnas="Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,B365H,B365D,B365A"), "AvgCH"),
+    (_temporada_completa(n=200), "200 partidos"),
+    (b"", "CSV"),
+])
+def test_descargar_no_guarda_un_archivo_que_no_sirve(cuotas, sin_pausa, contenido, motivo):
+    with pytest.raises(SystemExit, match=motivo):
+        mercado.descargar(["2022-23"], pedir=lambda url: contenido)
+    assert not list(cuotas.iterdir())  # nada queda en la caché: la próxima corrida lo vuelve a pedir
