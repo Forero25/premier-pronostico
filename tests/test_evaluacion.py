@@ -79,5 +79,5 @@ def test_la_eleccion_publicada_esta_en_la_rejilla():
     """La elección publicada sale de la rejilla vigente. Si alguna vez queda en el borde, `elegido.en_borde` lo dice
     en lugar de detener el pronóstico semanal."""
     import json, pathlib
-    elegido = json.loads(pathlib.Path("publicado/evaluacion.json").read_text())["elegido"]
+    elegido = json.loads(pathlib.Path("publicado/evaluacion.json").read_text(encoding="utf-8"))["elegido"]
     assert (elegido["vida_media"], elegido["alpha"]) in correr.REJILLA

@@ -104,7 +104,8 @@ def cargar_sin_wikipedia() -> pd.DataFrame:
     """Una fila por partido; `gl` y `gv` vacíos si aún no se juega. Marca a los recién ascendidos."""
     filas, anteriores = [], None
     for t in TEMPORADAS:
-        partidos = json.loads((RAW / f"{t}.json").read_text())["matches"]
+        # Bytes, como en validar_temporada(): json los decodifica en UTF-8 sin depender de la codificación del sistema.
+        partidos = json.loads((RAW / f"{t}.json").read_bytes())["matches"]
         equipos = {p["team1"] for p in partidos} | {p["team2"] for p in partidos}
         nuevos = set() if anteriores is None else equipos - anteriores
         for p in partidos:

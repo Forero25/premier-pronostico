@@ -93,3 +93,14 @@ def test_pedir_reintenta_cortes_y_5xx_pero_no_un_404(monkeypatch):
     with pytest.raises(urllib.error.HTTPError):
         wikipedia.pedir("https://ejemplo")
     assert agentes == [1]
+
+
+def test_cargar_lee_el_json_en_utf8(tmp_path, monkeypatch):
+    """openfootball sirve UTF-8; un nombre con tildes se lee igual sea cual sea la codificación del sistema."""
+    monkeypatch.setattr(datos, "RAW", tmp_path)
+    monkeypatch.setattr(datos, "TEMPORADAS", ["2025-26", "2026-27"])
+    for t in datos.TEMPORADAS:
+        partidos = [{"date": "2026-08-15", "round": "Matchday 1", "team1": "Atlético Ñandú", "team2": "B FC", "score": {"ft": [1, 0]}}]
+        (tmp_path / f"{t}.json").write_bytes(json.dumps({"matches": partidos}, ensure_ascii=False).encode("utf-8"))
+    df = datos.cargar_sin_wikipedia()
+    assert df.local.tolist() == ["Atlético Ñandú"] and (df.gl.tolist(), df.gv.tolist()) == ([1], [0])

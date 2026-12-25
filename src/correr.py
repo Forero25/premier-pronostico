@@ -214,7 +214,7 @@ def main() -> None:
     escribir("metadata.json", {"fuente": "openfootball/football.json (CC0) y Wikipedia (CC BY-SA 4.0)", "semilla": SEMILLA, **info, **control,
                                "partidos_historicos": int(df.gl.notna().sum()), "primera_temporada": datos.TEMPORADAS[1]})
     print(json.dumps({"elegido": mejor, "seleccion": seleccion, "info": info}, ensure_ascii=False))
-    print(json.dumps(json.loads((SALIDA / "evaluacion.json").read_text())["prueba"], ensure_ascii=False))
+    print(json.dumps(json.loads((SALIDA / "evaluacion.json").read_text(encoding="utf-8"))["prueba"], ensure_ascii=False))
     print(por_temporada)
     print(tabla.round(3).to_string(index=False))
 
